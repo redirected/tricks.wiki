@@ -1,23 +1,27 @@
-# JWT
-## create token with HS256 + public key (.pem)
+#### JWT
 
-`
-require 'jwt'
+##### create token with HS256 + public key (.pem)
 
-payload = {"your":"payload"}
+`require 'jwt'`
 
-rsa_public = OpenSSL::PKey.read(File.read(File.join('/root', 'public.pem')))
+`payload = {"data":"payload"}`
 
-token = JWT.encode payload, rsa_public.to_s, 'HS256'
+`rsa_public = OpenSSL::PKey.read(File.read(File.join('/root', 'public.pem')))`
 
-puts token
+`token = JWT.encode payload, rsa_public.to_s, 'HS256'`
 
-decoded_token = JWT.decode token, rsa_public.to_s, true, { algorithm: 'HS256' }
+`puts token`
 
-# Array
-# [
-#   {"data"=>"test"}, # payload
-#   {"alg"=>"HS256"} # header
-# ]
-puts decoded_token
-`
+`decoded_token = JWT.decode token, rsa_public.to_s, true, { algorithm: 'HS256' }`
+
+`# Array`
+
+`# [`
+
+`#   {"data"=>"payload"}, # payload`
+
+`#   {"alg"=>"HS256"} # header`
+
+`# ]`
+
+`puts decoded_token`
